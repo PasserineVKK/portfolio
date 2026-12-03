@@ -34,6 +34,7 @@ const projects = defineCollection({
     useCase: z.object({
       id: z.string(),
       title: z.string(),
+      pdfUrl: z.url().optional(),
       question: z.array(z.object({ text: z.string(), highlight: z.boolean().optional() })),
       problem: z.string(),
       approach: z.array(z.string()),
@@ -61,4 +62,23 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const useCases = defineCollection({
+  loader: glob({ base: './src/content/use-cases', pattern: '*.md' }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string(),
+    actor: z.string(),
+    role: z.string(),
+    author: z.string(),
+    created: z.string(),
+    modified: z.string(),
+    priority: z.string(),
+    pdfUrl: z.url(),
+    mainSteps: z.number(),
+    alternativeFlows: z.number(),
+    exceptions: z.number(),
+  }),
+});
+
+export const collections = { projects, useCases };

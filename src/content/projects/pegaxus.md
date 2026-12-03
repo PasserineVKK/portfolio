@@ -15,6 +15,7 @@ cardImage:
 useCase:
   id: UC-18
   title: Create Trip Dossier from Template
+  pdfUrl: https://drive.google.com/file/d/15XjPfowMiM6DOz6wb1p36rDH931V29CY/view?usp=drive_link
   question:
     - text: "How can we help staff who prepare the regulatory documentation for international trips spend less time "
     - text: searching legal requirements manually

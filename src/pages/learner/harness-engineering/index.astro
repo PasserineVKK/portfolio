@@ -1,0 +1,583 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import Footer from '../../../components/Footer.astro';
+import logo from '../../../assets/shared/logo.png';
+import {
+  harnessBoardVisuals,
+  harnessCertificate,
+  harnessFormalStudy,
+  harnessStickyNotes,
+} from '../../../data/learner';
+import '../../../styles/learner-harness.css';
+
+const optimizedVisuals = await Promise.all(
+  harnessBoardVisuals.map(async (item) => {
+    const full = await getImage({ src: item.src, width: 1600, format: 'webp', quality: 88 });
+    return { ...item, fullSrc: full.src };
+  }),
+);
+
+const certVisual = optimizedVisuals[0];
+const photo1 = optimizedVisuals[1];
+const photo2 = optimizedVisuals[2];
+const photo3 = optimizedVisuals[3];
+---
+
+<Layout
+  title="Hands-on AI for Harness Engineering | The Learner — Passerine"
+  description="Illustrated whiteboard with certificate & class photos, formal English study notes, and raw Vietnamese session recaps from FPT University's Hands-on AI for Harness Engineering course."
+>
+  <div id="top"></div>
+  <header class="site-header">
+    <div class="site-wrap header-inner persona-header">
+      <a class="brand" href="/" aria-label="Passerine — choose a profile">
+        <Image src={logo} alt="" width={34} height={34} />Passerine<span aria-hidden="true">.</span>
+      </a>
+      <a class="header-contact" href="/learner/">The Learner ↗</a>
+    </div>
+  </header>
+
+  <main id="main" class="harness-page" data-learner-board>
+    <!-- ==================================================================
+         PART 1: HANGING CARTOON WHITEBOARD (CERT + 3 PHOTOS)
+         ================================================================== -->
+    <section class="board-stage" aria-labelledby="board-course-title">
+      <div class="site-wrap board-stage-inner">
+        <div class="board-nav-bar">
+          <a class="board-back-link" href="/learner/">← BACK TO THE LEARNER</a>
+          <span class="board-nav-meta">FPT UNIVERSITY · CERT {harnessCertificate.certificateId}</span>
+        </div>
+
+        <div class="board-assembly">
+          <!-- Hanging Pin & Triangle Cord SVG -->
+          <svg
+            class="board-hanger"
+            viewBox="0 0 320 44"
+            fill="none"
+            aria-hidden="true"
+          >
+            <line x1="160" y1="14" x2="72" y2="44" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <line x1="160" y1="14" x2="248" y2="44" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <circle cx="160" cy="12" r="9.5" fill="var(--board-canvas)" stroke="currentColor" stroke-width="4" />
+          </svg>
+
+          <div class="cartoon-board">
+            <!-- Broken Cartoon Inner Border SVG -->
+            <svg
+              class="board-inner-frame"
+              viewBox="0 0 1000 560"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 12 H155 M240 12 H988 V410 M988 475 V548 H560 M490 548 H12 V12"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            <div class="board-header-strip">
+              <div class="board-title-lockup">
+                <svg class="board-doodle" viewBox="0 0 120 26" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 18 C20 4, 34 4, 43 15 C51 25, 62 23, 73 12 C84 2, 99 5, 116 14"
+                    stroke="currentColor"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <h1 id="board-course-title">{harnessCertificate.courseTitle}</h1>
+              </div>
+            </div>
+
+            <div class="board-collage">
+              <!-- Column 1: 3 Equal-Sized Class Photos -->
+              <div class="board-col-photos">
+                {
+                  [photo1, photo2, photo3].map((photo, idx) => (
+                    <button
+                      type="button"
+                      class:list={[
+                        'board-visual-btn',
+                        'board-visual-btn--photo',
+                        idx > 0 && 'board-visual-btn--bare',
+                      ]}
+                      style={`--tilt: ${photo.tilt}`}
+                      aria-label={`${photo.label} — open photo`}
+                      data-visual-trigger
+                      data-visual-src={photo.fullSrc}
+                      data-visual-alt={photo.alt}
+                      data-visual-label={photo.label}
+                      data-visual-meta={photo.meta}
+                      data-visual-caption={photo.caption}
+                      data-visual-tilt={photo.tilt}
+                    >
+                      <span class="board-tape" aria-hidden="true"></span>
+                      <span class="board-visual-frame">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          widths={[320, 560]}
+                          sizes="(max-width: 660px) 84vw, 22vw"
+                          loading="eager"
+                        />
+                      </span>
+                      {idx === 0 && (
+                        <span class="board-visual-note">*I’m the one in the orange shirt</span>
+                      )}
+                    </button>
+                  ))
+                }
+              </div>
+
+              <!-- Column 2: Large Certificate -->
+              <div class="board-col-cert">
+                <button
+                  type="button"
+                  class="board-visual-btn board-visual-btn--cert"
+                  style={`--tilt: ${certVisual.tilt}`}
+                  aria-label={`${certVisual.label} — open certificate`}
+                  data-visual-trigger
+                  data-visual-src={certVisual.fullSrc}
+                  data-visual-alt={certVisual.alt}
+                  data-visual-label={certVisual.label}
+                  data-visual-meta={certVisual.meta}
+                  data-visual-caption={certVisual.caption}
+                  data-visual-tilt={certVisual.tilt}
+                >
+                  <span class="board-tape board-tape--left" aria-hidden="true"></span>
+                  <span class="board-tape board-tape--right" aria-hidden="true"></span>
+                  <span class="board-visual-frame">
+                    <Image
+                      src={certVisual.src}
+                      alt={certVisual.alt}
+                      widths={[560, 900, 1400]}
+                      sizes="(max-width: 660px) 92vw, (max-width: 1024px) 84vw, 48vw"
+                      loading="eager"
+                      fetchpriority="high"
+                    />
+                  </span>
+                  <span class="board-visual-foot">
+                    <strong>{certVisual.label}</strong>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Decorative Cartoon Marker Tray -->
+            <div class="board-marker-tray" aria-hidden="true">
+              <span class="board-eraser"></span>
+              <span class="board-marker"></span>
+              <span class="board-marker board-marker--alt"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Raw Vietnamese Note Templates (100% verbatim) -->
+    {
+      harnessStickyNotes.map((note) => (
+        <template id={`raw-${note.id}`}>{note.rawText}</template>
+      ))
+    }
+
+    <!-- ==================================================================
+         DIALOG 1: SIMPLE RAW VIETNAMESE DOCUMENT DIALOG
+         ================================================================== -->
+    <dialog id="note-dialog" class="board-modal" aria-labelledby="note-dialog-title">
+      <div class="board-modal-shell">
+        <div class="raw-doc-dialog">
+          <header class="raw-doc-head">
+            <div class="raw-doc-title-group">
+              <span class="raw-doc-kicker" data-note-kicker>RAW NOTE</span>
+              <h2 id="note-dialog-title" data-note-title>Recap</h2>
+            </div>
+            <div class="note-sheet-actions">
+              <button type="button" class="modal-btn" data-note-prev aria-label="Previous raw note">
+                <span class="modal-btn-icon" aria-hidden="true">←</span>
+                <span>Prev</span>
+              </button>
+              <button type="button" class="modal-btn" data-note-next aria-label="Next raw note">
+                <span>Next</span>
+                <span class="modal-btn-icon" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="modal-btn" data-note-close aria-label="Close raw note dialog">
+                <span>Close</span>
+                <span class="modal-btn-icon" aria-hidden="true">×</span>
+              </button>
+            </div>
+          </header>
+          <div class="raw-doc-body" data-note-body>
+            <pre class="note-raw-pre" data-note-pre></pre>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ==================================================================
+         DIALOG 2: SMOOTH FLIP ZOOM LIGHTBOX + FLOATING SCROLL PROMPT
+         ================================================================== -->
+    <dialog id="lightbox-dialog" class="board-modal" aria-labelledby="lightbox-dialog-title">
+      <div class="board-modal-shell">
+        <div class="lightbox-stage">
+          <header class="lightbox-toolbar">
+            <div class="lightbox-meta">
+              <span data-lightbox-meta>FPT University</span>
+              <strong id="lightbox-dialog-title" data-lightbox-label>Certificate</strong>
+            </div>
+            <div class="lightbox-controls">
+              <button type="button" class="modal-btn" data-lightbox-prev aria-label="Previous image">
+                <span class="modal-btn-icon" aria-hidden="true">←</span>
+                <span>Prev</span>
+              </button>
+              <button type="button" class="modal-btn" data-lightbox-next aria-label="Next image">
+                <span>Next</span>
+                <span class="modal-btn-icon" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="modal-btn" data-lightbox-close aria-label="Close zoomed image">
+                <span>Close</span>
+                <span class="modal-btn-icon" aria-hidden="true">×</span>
+              </button>
+            </div>
+          </header>
+
+          <div
+            class="lightbox-media-frame"
+            data-lightbox-frame
+            data-zoomed="false"
+            title="Click image to toggle close-up zoom"
+          >
+            <img data-lightbox-img src="" alt="" />
+          </div>
+
+          <p class="lightbox-caption" data-lightbox-caption></p>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ==================================================================
+         PART 2: FORMAL ENGLISH STUDY NOTES (SYNTHESIZED FROM 3 SLIDE DECKS)
+         ================================================================== -->
+    <section id="formal-summary" class="formal-section formal-section--bg" aria-labelledby="formal-overview-title">
+      <div class="site-wrap">
+        <div class="formal-intro-grid">
+          <div>
+            <p class="formal-eyebrow">{harnessFormalStudy.eyebrow}</p>
+            <h2 id="formal-overview-title">{harnessFormalStudy.headline}</h2>
+            <p class="formal-lead">{harnessFormalStudy.lead}</p>
+            <nav class="formal-toc" aria-label="Course breakdown chapters">
+              <a href="#chapter-foundations"><span>01</span> Foundations &amp; Why Models Fail</a>
+              <a href="#chapter-principles"><span>02</span> 13 Principles &amp; Minimal Skeleton</a>
+              <a href="#chapter-runtime"><span>03</span> Agent Loop, Evidence &amp; Handoff</a>
+              <a href="#chapter-creator"><span>04</span> Harness Creator &amp; Reflections</a>
+              <a href="#raw-recaps"><span>05</span> Raw Class Recaps (Vietnamese)</a>
+            </nav>
+          </div>
+
+          <dl class="credential-dl" aria-label="Course credential details">
+            <div>
+              <dt>Course</dt>
+              <dd>{harnessCertificate.courseTitle}</dd>
+            </div>
+            <div>
+              <dt>Institution</dt>
+              <dd>{harnessCertificate.issuer}</dd>
+            </div>
+            <div>
+              <dt>Certificate ID</dt>
+              <dd>{harnessCertificate.certificateId} · Student {harnessCertificate.studentId}</dd>
+            </div>
+            <div>
+              <dt>Date Issued</dt>
+              <dd>{harnessCertificate.issueDate}</dd>
+            </div>
+            <div>
+              <dt>Signed By</dt>
+              <dd>{harnessCertificate.signedBy}</dd>
+            </div>
+            <div>
+              <dt>Runtime Studied</dt>
+              <dd>{harnessCertificate.runtimeStudied}</dd>
+            </div>
+            <div>
+              <dt>Format</dt>
+              <dd>{harnessCertificate.format}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 01: Foundations -->
+    <section id="chapter-foundations" class="formal-section formal-section--surface" aria-labelledby="foundations-title">
+      <div class="site-wrap">
+        <p class="formal-eyebrow">01 / Session 1 — Harness Fundamentals</p>
+        <h2 id="foundations-title">Why Strong Models Still Fail Alone</h2>
+        <p class="formal-lead">
+          Upgrading to a more expensive model, inflating the context window, or writing longer prompts does not solve execution reliability. Every recurring coding-agent failure originates in the environment surrounding the model — not inside its weights.
+        </p>
+
+        <div class="formula-banner">
+          <div>
+            <span class="formal-eyebrow" style="color: var(--accent);">Core Mental Model</span>
+            <p class="formula-equation">Agent = Model + <mark>Harness</mark></p>
+            <p style="margin: 0.9rem 0 0; font-size: 0.94rem; line-height: 1.65; opacity: 0.9;">
+              A model supplies raw reasoning power. The harness turns that reasoning into bounded, verifiable, repeatable behavior — deciding what the model sees, which tools it may invoke, how outputs are verified, and how state is persisted.
+            </p>
+          </div>
+          <ul class="formula-analogy">
+            <li><strong>CPU vs. OS Analogy:</strong> Model ≈ CPU (reasoning core), Context ≈ RAM (finite working memory prone to context rot), Harness ≈ Operating System managing context loading, syscalls, logs, and sandboxing.</li>
+            <li><strong>Horse &amp; Reins Analogy:</strong> A stronger horse without reins simply runs farther off course; a solid harness keeps a mid-tier model more dependable than a frontier model in a chaotic setup.</li>
+          </ul>
+        </div>
+
+        <h3 class="formal-subhead">Six Failure Modes of Coding Agents (All External to the Model)</h3>
+        <div class="failure-grid">
+          {
+            harnessFormalStudy.failureModes.map((item) => (
+              <article class="formal-card">
+                <span class="formal-card-kicker">{item.symptom}</span>
+                <p>{item.manifestation}</p>
+                <p class="formal-card-cause"><strong>Root cause:</strong> {item.rootCause}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="formal-subhead">Three Nested Disciplines: Prompt ⊂ Context ⊂ Harness</h3>
+        <div class="discipline-grid">
+          {
+            harnessFormalStudy.disciplineComparison.map((item, idx) => (
+              <article class:list={['discipline-card', idx === 2 && 'discipline-card--highlight']}>
+                <span class="formal-card-kicker">{item.level}</span>
+                <h4 style="margin: 0; font-family: Oswald, Impact, sans-serif; font-size: 1.5rem; text-transform: uppercase;">
+                  {item.name}
+                </h4>
+                <dl>
+                  <div>
+                    <dt>Central question</dt>
+                    <dd>{item.question}</dd>
+                  </div>
+                  <div>
+                    <dt>Design unit</dt>
+                    <dd>{item.unit}</dd>
+                  </div>
+                  <div>
+                    <dt>Typical techniques</dt>
+                    <dd>{item.techniques}</dd>
+                  </div>
+                  <div>
+                    <dt>Success metric</dt>
+                    <dd>{item.metric}</dd>
+                  </div>
+                  <div>
+                    <dt>Boundary / limit</dt>
+                    <dd>{item.limit}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="formal-subhead">Six Defense-in-Depth Control Layers in DeepSeek Harness (dsh)</h3>
+        <div class="layers-grid">
+          {
+            harnessFormalStudy.sixDefenseLayers.map((layer) => (
+              <article class="layer-row">
+                <strong>{layer.layer}</strong>
+                <code>{layer.mechanism}</code>
+                <p>{layer.example}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: 13 Principles & Minimal Skeleton -->
+    <section id="chapter-principles" class="formal-section formal-section--bg" aria-labelledby="principles-title">
+      <div class="site-wrap">
+        <p class="formal-eyebrow">02 / Architecture &amp; Control Theory</p>
+        <h2 id="principles-title">Guide &amp; Sensor Loop + 13 Harness Principles</h2>
+        <p class="formal-lead">
+          Four operating maxims govern reliable agent systems: control what can be engineered and tested; let the model propose while the application decides; pair feedforward Guides with feedback Sensors; and turn every production failure into a permanent harness safeguard.
+        </p>
+
+        <div class="loop-strip" aria-label="Guide, Execute, Sensor closed feedback loop">
+          <article class="loop-step">
+            <span>Before Action · Feedforward</span>
+            <h3>Guide</h3>
+            <p>Raises first-pass accuracy by shaping instructions and context upfront via <code>system-prompt</code>, <code>AGENTS.md</code>, on-demand skills, and explicit plans.</p>
+          </article>
+          <article class="loop-step loop-step--dark">
+            <span>Runtime Execution</span>
+            <h3>Model + Tools</h3>
+            <p>The model inspects files, proposes patches, and invokes shell commands through typed schemas inside bounded sandbox permissions.</p>
+          </article>
+          <article class="loop-step">
+            <span>After Action · Feedback</span>
+            <h3>Sensor</h3>
+            <p>Measures real ground truth (monotonic guards, <code>tools/post-execute</code>, automated tests) and feeds failures back to the model so it can self-correct.</p>
+          </article>
+        </div>
+
+        <h3 class="formal-subhead">Map of the 13 Harness Engineering Principles</h3>
+        <div class="principles-grid">
+          {
+            harnessFormalStudy.principleGroups.map((group) => (
+              <article class="pillar-box">
+                <h3>{group.pillar}</h3>
+                <ul class="pillar-list">
+                  {group.principles.map((p) => (
+                    <li>
+                      <span class="pillar-code">{p.code}</span>
+                      <div>
+                        <strong>{p.name}</strong>
+                        <p>{p.summary}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="formal-subhead">Minimal Harness Repository Skeleton (my-harness/)</h3>
+        <div class="skeleton-grid">
+          {
+            harnessFormalStudy.minimalSkeleton.map((file) => (
+              <article class="skeleton-item">
+                <code>{file.path}</code>
+                <span>{file.principle}</span>
+                <p>{file.role}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Runtime Mechanics -->
+    <section id="chapter-runtime" class="formal-section formal-section--surface" aria-labelledby="runtime-title">
+      <div class="site-wrap">
+        <p class="formal-eyebrow">03 / Session 2 — Agent Loop, Tools &amp; Session Logs</p>
+        <h2 id="runtime-title">Don’t Trust the Claim. Inspect the Evidence.</h2>
+        <p class="formal-lead">
+          Moving from chat-based coding to engineering discipline means separating what an agent claims from what the runtime actually executed, pairing deterministic verification with structured recovery, and persisting project state across sessions.
+        </p>
+
+        <div class="runtime-list">
+          {
+            harnessFormalStudy.runtimePillars.map((pillar) => (
+              <article class="runtime-row">
+                <div class="runtime-row-head">
+                  <span>{pillar.code}</span>
+                  <h3>{pillar.title}</h3>
+                </div>
+                <p>{pillar.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Harness Creator & Personal Bridge -->
+    <section id="chapter-creator" class="formal-section formal-section--bg" aria-labelledby="creator-title">
+      <div class="site-wrap">
+        <p class="formal-eyebrow">04 / Harness Creator — Architecture &amp; Practice</p>
+        <h2 id="creator-title">7-Layer Design Framework &amp; Verification Gates</h2>
+        <p class="formal-lead">
+          A Skill provides guidance without granting permission; a Plugin adds an executable capability; a Preset bundles configuration; only a full Harness combines goal, context, permissions, workflow, and evidence-backed verification. Always start from the job contract and reuse existing capabilities before building a new plugin.
+        </p>
+
+        <div class="creator-grid">
+          {
+            harnessFormalStudy.sevenLayerFramework.map((layer) => (
+              <article class="creator-card">
+                <span>{layer.step}</span>
+                <h3>{layer.name}</h3>
+                <p>{layer.desc}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="formal-subhead">Personal Reflections — Bridging the Slides &amp; My Raw Recaps</h3>
+        <div class="takeaways-grid">
+          {
+            harnessFormalStudy.casualTakeaways.map((item) => (
+              <article class="takeaway-card">
+                <h3>{item.label}</h3>
+                <p>{item.note}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PART 3: RAW NOTES LIST (SIMPLE DOCUMENT LIST AT THE BOTTOM)
+         ================================================================== -->
+    <section id="raw-recaps" class="formal-section formal-section--surface" aria-labelledby="raw-recaps-title">
+      <div class="site-wrap">
+        <p class="formal-eyebrow">05 / Raw</p>
+        <h2 id="raw-recaps-title">Raw Notes</h2>
+        <p class="formal-lead">
+          Original unedited Vietnamese recaps written right after each session — kept raw as reference documents.
+        </p>
+
+        <ul class="raw-list">
+          {
+            harnessStickyNotes.map((note, idx) => (
+              <li class="raw-list-item">
+                <button
+                  type="button"
+                  class="raw-list-btn"
+                  data-note-trigger
+                  data-note-source={`raw-${note.id}`}
+                  data-note-kicker={`RAW · 0${idx + 1}`}
+                  data-note-title={note.title}
+                >
+                  <span class="raw-list-num">0{idx + 1}</span>
+                  <span class="raw-list-main">
+                    <strong>{note.title}</strong>
+                    <small>{note.casualBlurb}</small>
+                  </span>
+                  <span class="raw-list-tag">TXT · Raw VN</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="formal-bottom-nav">
+          <a class="text-link" href="/learner/">Back to The Learner</a>
+          <a class="back-top-btn" href="#top" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path
+                d="M12 19V5M5.5 11.5L12 5l6.5 6.5"
+                stroke="currentColor"
+                stroke-width="2.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <script src="../../../scripts/learner-board.js"></script>
+</Layout>

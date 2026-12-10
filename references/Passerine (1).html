@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passerine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Open+Sans:wght@400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--bg:#686868;--ink:#f1f1f1;--mute:#cfcfcf;--line:rgba(255,255,255,.35);
+  --b1:#f3f3f3;--b2:#e6e6e6;--b3:#d6d6d6;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Open Sans',system-ui,sans-serif;overflow-x:hidden}
+
+/* ---- khói: các đám sương mờ trôi chậm + lớp hạt nhiễu ---- */
+.smoke{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.smoke i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);will-change:transform;
+  background:radial-gradient(circle,var(--c) 0%,transparent 66%);opacity:var(--o,.6);
+  animation:drift var(--d,40s) ease-in-out infinite alternate}
+.smoke i:nth-child(1){--c:#a8a8a8;--o:.55;--d:46s;left:-15vmax;top:-20vmax}
+.smoke i:nth-child(2){--c:#3a3a3a;--o:.65;--d:38s;right:-20vmax;top:5vmax;animation-delay:-9s}
+.smoke i:nth-child(3){--c:#949494;--o:.5;--d:52s;left:20vw;bottom:-28vmax;animation-delay:-17s}
+.smoke i:nth-child(4){--c:#2e2e2e;--o:.6;--d:44s;left:-18vmax;bottom:-10vmax;animation-delay:-5s}
+.smoke i:nth-child(5){--c:#b9b9b9;--o:.4;--d:34s;right:5vw;bottom:-15vmax;animation-delay:-23s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0)}
+  50%{transform:translate3d(14vw,-9vh,0) scale(1.18) rotate(25deg)}
+  100%{transform:translate3d(-10vw,12vh,0) scale(.92) rotate(-20deg)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:28px clamp(20px,4.7vw,64px) 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);
+  font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.2em;font-size:14px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 0}
+h1{margin:0;font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:1;
+  font-size:clamp(34px,8.1vw,150px);white-space:nowrap;display:flex;align-items:baseline;gap:.25em}
+.caret{display:inline-block;width:.07em;height:.82em;background:var(--ink);margin-left:.04em;transform:translateY(.08em);animation:blink 1s steps(1) infinite}
+.typing .caret{animation:none}
+@keyframes blink{50%{opacity:0}}
+.ask{margin:18px 0 22px;font-size:clamp(17px,1.8vw,24px);font-weight:400}
+
+/* ---- cụm "của tôi": 3 button sáng, sát nhau (trái, trên) ---- */
+.stage{display:flex;flex-direction:column;perspective:900px;perspective-origin:30% 20%}
+.family{position:relative;z-index:2;width:min(100%,800px)}
+.family-label{display:block;margin-bottom:10px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute)}
+.doors{display:flex;gap:10px;height:92px}
+.door{flex:1;position:relative;overflow:hidden;border:0;border-radius:12px;padding:0 20px 16px;
+  display:flex;flex-direction:column;justify-content:flex-end;text-align:left;cursor:pointer;color:#141414;
+  font:inherit;box-shadow:0 6px 18px rgba(0,0,0,.28);
+  transition:flex .6s cubic-bezier(.2,.8,.2,1),opacity .4s,transform .3s,box-shadow .3s,color .4s}
+.family .door:nth-child(1){background:var(--b1)}
+.family .door:nth-child(2){background:var(--b2)}
+.family .door:nth-child(3){background:var(--b3)}
+.family:hover .door{opacity:.78}
+.family .door:hover,.family .door:focus-visible{opacity:1;flex:2.6;transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.38);outline:none}
+.family .door:focus-visible{box-shadow:0 0 0 3px #fff,0 12px 26px rgba(0,0,0,.38)}
+.name{font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(20px,2.1vw,30px);white-space:nowrap}
+.hint{font-size:14px;max-height:0;opacity:0;margin:0;overflow:hidden;white-space:nowrap;transition:max-height .5s,opacity .5s .1s,margin .5s}
+.door:hover .hint,.door:focus-visible .hint{max-height:24px;opacity:.8;margin-top:4px}
+
+.apart{position:relative;z-index:0;align-self:flex-end;width:clamp(170px,19vw,250px);margin-top:clamp(56px,14vh,150px);
+  transform-style:preserve-3d}
+.apart .door{flex:none;width:100%;height:76px;padding:0 16px 12px;border-radius:12px;background:#1b1b1b;color:#7c7c7c;
+  border:1px dashed #5a5a5a;box-shadow:none;opacity:.5;filter:blur(1.4px);
+  transform:translateZ(-220px) rotateY(-14deg) scale(.96);transform-origin:right center;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s,opacity .6s,color .6s}
+.apart .door:hover,.apart .door:focus-visible{opacity:.9;filter:blur(0);color:#cfcfcf;outline:none;
+  transform:translateZ(-90px) rotateY(-6deg) scale(.98)}
+.apart .door:focus-visible{box-shadow:0 0 0 2px #888}
+.apart .name{font-size:clamp(16px,1.5vw,20px);font-weight:400}
+.apart .hint{font-size:13px;white-space:normal}
+.apart .door:hover .hint,.apart .door:focus-visible .hint{max-height:40px;opacity:.9}
+/* lớp sương phủ phía trước, càng làm nó như nằm sâu phía sau */
+.apart::after{content:"";position:absolute;inset:-18px;z-index:3;pointer-events:none;border-radius:20px;
+  background:radial-gradient(ellipse at center,rgba(104,104,104,.35),rgba(104,104,104,.0) 70%);filter:blur(10px)}
+
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-family:Oswald,sans-serif;
+  font-size:13px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+@media (max-width:700px){
+  .family{width:100%}
+  .doors{flex-direction:column;height:auto;gap:8px}
+  .family .door{flex:none;height:64px}
+  .family .door:hover,.family .door:focus-visible{flex:none;height:96px;transition:height .5s,transform .3s}
+  .hint{white-space:normal}
+  .apart{width:58%;margin-top:72px}
+  .apart .door{transform:translateZ(-160px) rotateY(-10deg) scale(.96)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.caret,.smoke i{animation:none}}
+</style>
+</head>
+<body>
+<div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="page">
+  <header><span>PASSERINE</span><span id="status">&nbsp;</span></header>
+  <main>
+    <h1 aria-label="I’m Văng Khánh Khuyên / I’m Passerine"><span>I’m</span><span><span id="word"></span><span class="caret"></span></span></h1>
+    <p class="ask">Which me would you like to meet?</p>
+    <div class="stage">
+      <div class="family">
+        <span class="family-label">The ones I own</span>
+        <nav class="doors" id="doors" aria-label="Choose a version of me">
+          <button class="door" data-n="The Intern"><span class="name">The Intern</span><span class="hint">Where I started.</span></button>
+          <button class="door" data-n="The Learner"><span class="name">The Learner</span><span class="hint">What I’m still figuring out.</span></button>
+          <button class="door" data-n="The Daily Me"><span class="name">The Daily Me</span><span class="hint">Off the clock.</span></button>
+        </nav>
+      </div>
+      <div class="apart">
+        <button class="door" data-n="Anxious Me"><span class="name">Anxious Me</span><span class="hint">The loud one at 3 a.m.</span></button>
+      </div>
+    </div>
+  </main>
+  <footer>Hover to look closer</footer>
+</div>
+<script>
+(function(){
+  var words=['Văng Khánh Khuyên','Passerine'];
+  var el=document.getElementById('word'),h1=el.closest('h1');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=words[0];}
+  else{
+    var w=0,i=0,del=false;
+    (function tick(){
+      var full=words[w],delay;
+      h1.classList.add('typing');
+      if(!del){i++;el.textContent=full.slice(0,i);delay=95+Math.random()*70;
+        if(i===full.length){del=true;delay=2000;h1.classList.remove('typing');}}
+      else{i--;el.textContent=full.slice(0,i);delay=45;
+        if(i===0){del=false;w=(w+1)%words.length;delay=450;h1.classList.remove('typing');}}
+      setTimeout(tick,delay);
+    })();
+  }
+  var status=document.getElementById('status');
+  document.querySelectorAll('.door').forEach(function(d){
+    d.addEventListener('click',function(){status.textContent='Opening '+d.dataset.n+'…';});
+  });
+})();
+</script>
+</body>
+</html>

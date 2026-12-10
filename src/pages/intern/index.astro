@@ -5,8 +5,8 @@ import Layout from '../../layouts/Layout.astro';
 import { portfolio } from '../../data/portfolio';
 import { folio, internProjectIds } from '../../data/internFolio';
 import portrait from '../../assets/portrait.png';
-import pegaxusScreen from '../../assets/pegaxus-screen.png';
-import meetlyScreen from '../../assets/meetly-screen.png';
+import pegaxusScreen from '../../assets/projects/pegaxus/pegaxus-screen.png';
+import meetlyScreen from '../../assets/projects/meetly/meetly-screen.png';
 import educonnectScreen from '../../assets/projects/educonnect/attendance-live.png';
 import '../../styles/intern-folio.css';
 
@@ -88,6 +88,12 @@ const marqueeScreens = [
       <section class="folio-panel panel-contact tone-deep" id="contact" data-rail-tone="light" aria-labelledby="contact-title"><div class="panel-pad contact-inner">
         <div class="contact-top"><span class="micro-label">THE INTERN / NEXT CHAPTER</span><nav aria-label="External links">{folio.social.map((item) => <a href={item.href} target="_blank" rel="noreferrer">{item.label} ↗</a>)}</nav></div>
         <h2 id="contact-title">NEXT<br />CHAPTER<span class="contact-period">.</span></h2>
+        <a href="#home" data-panel-link class="contact-rewind" aria-label="Scroll back to the beginning of The Intern">
+          <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <polygon points="56,16 32,16 8,60 32,104 56,104 32,60" />
+            <polygon points="104,16 80,16 56,60 80,104 104,104 80,60" />
+          </svg>
+        </a>
         <div class="contact-bottom"><div><span class="micro-label">CONTACT TO</span><a class="contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a></div><p>WHERE STORIES FIND THEIR FORM</p></div>
       </div></section>
     </div></main>

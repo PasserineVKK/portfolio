@@ -1,0 +1,37 @@
+================================================================================
+                                 RECAP BUỔI 2
+================================================================================
+
+--------------------------------------------------------------------------------
+1. VAI TRÒ CỦA KỸ SƯ PHẦN MỀM TRONG THỜI ĐẠI AI
+--------------------------------------------------------------------------------
+  - Định hướng nghề nghiệp, chia sẻ trải nghiệm
+  - Chia sẻ về case study ứng dụng harness thành công trong giải quyết nhu cầu thường ngày
+  - Hướng dẫn xây dựng thương hiệu cá nhân qua các nền tảng như LinkedIn
+
+
+--------------------------------------------------------------------------------
+2. PHỔ BIẾN VỀ CAPSTONE PROJECT: TỰ TẠO RA HARNESS HOẶC PLUGIN PHỤC VỤ NHU CẦU HẰNG NGÀY. HƯỚNG DẪN CÁC BẠN ĐĂNG KÝ CHIA SẺ NẾU CÓ CHỦ ĐỀ
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+3. XÁC NHẬN, KIỂM THỬ KÊT QUẢ PHẦN MỀM: KHI NÀO DÙNG HÀM TÍNH TOÁN, KHI NÀO DÙNG MODEL KHÁC SUY LUẬN
+--------------------------------------------------------------------------------
+  - Dùng hàm tính toán khi: Yêu cầu tính chính xác cao, dữ liệu đầu vào có thể cấu trúc hóa thành các tham số (ví dụ: các toán hạng, toán tử trong một phép toán), dữ liệu đầu ra có thể dự đoán trước. Dùng khi kiểm thử hồi quy, kiểm tra các hàm có kết quả cụ thể và nhất quán. Những gì quan trọng, đòi hỏi độ tin cậy cao, thì nên dùng script tính toán làm unit test
+
+  - Dùng model khác review, suy luận khi: Dữ liệu đầu vào phức tạp, khó dự đoán, không thể cấu trúc hóa thành các tham số (ví dụ: phản hồi của AI, câu hỏi được người dùng nhập vào ô nhập liệu, phần Ghi chú do người dùng đưa vào, video). Dùng để đối phó với dữ liệu đầu vào phi cấu trúc, để tạo lập, review plan, review các requirement ngôn ngữ tự nhiên đầu vào.
+
+
+--------------------------------------------------------------------------------
+4. ERROR-DRIVEN RECOVERY
+--------------------------------------------------------------------------------
+  - Agent tất nhiên vẫn có thể sai sót trong lúc code. Có thể lỗi cú pháp hoặc viêt ra code không compile được giống hệt như sai sót của con người
+
+  - Vấn đề là con người khi sai sót hoặc compile lỗi sẽ không ngừng lại mà sẽ sửa, cách sửa phổ biến nhất là đọc lỗi compile. Agent cũng cư xử như vậy, nó sẽ đọc error trả về để quyết định tiếp làm gì tiếp theo.
+
+  - Error-driven recovery là một vòng lặp trong đó agent dựa vào lỗi được compiler hoặc runtime trả về để tự chỉnh sửa code đến khi pass. Agent sẽ chỉnh sửa file trước, sau đó nếu có lỗi nó sẽ đọc mã lỗi trả về kèm hiện trạng code, rồi nó sẽ điều chỉnh lại các tham số, dữ liệu đầu vào, rồi nó sẽ sửa file lại. Sau khi sửa file xong nó lại gọi các hàm compile, build, run, test tùy cấu hình để kiểm chứng, đến khi ổn định rồi mới báo cáo với người dùng.
+
+  - Quy trình này có thể tóm gọn bằng bốn bước: act -> observe -> adapt -> verify.
+
+  - Vậy, Error-driven Recovery là một quy trình làm việc của agent, một phương pháp để hoàn thành công việc nào đó bao gồm bốn bước là Act, Observe, Adapt, Verify

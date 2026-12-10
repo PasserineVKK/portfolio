@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>02 / The Mascot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#cfe6fa; --ink:#0b1f45; --card:#e4f1fd; --line:#0b1f4533; --accent:#3b9ae8; --sel:#3b9ae8;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1f45;--ink:#d6e9fb;--card:#10306a;--line:#d6e9fb33;--accent:#6fb7f5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1f45;--ink:#d6e9fb;--card:#10306a;--line:#d6e9fb33;--accent:#6fb7f5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Open Sans",system-ui,sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:1280px;margin:0 auto;padding:96px 24px 120px;display:grid;grid-template-columns:5fr 6fr;gap:64px}
+.left{position:sticky;top:48px;align-self:start}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}
+h1{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(64px,10vw,150px);line-height:.95;margin:0;letter-spacing:-.01em}
+h2.lead{font-size:36px;font-weight:600;line-height:1.4;margin:0 0 24px}
+p{margin:0 0 20px}
+mark{background:var(--sel);color:inherit}
+.facts{margin-top:72px;border-top:2px solid var(--ink);padding-top:20px}
+.facts-title{font-size:16px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 28px}
+.facts-title em{font-style:normal;opacity:.7;text-transform:none;letter-spacing:.02em;font-weight:600}
+.fact{padding:22px 0;border-bottom:1px solid var(--line)}
+.facts{cursor:default;outline:none;transition:margin-top .7s ease}
+.intro{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .7s ease,opacity .5s ease}
+.in2{overflow:hidden;min-height:0}
+.right.focus .intro{grid-template-rows:0fr;opacity:0}
+.right.focus .facts{margin-top:0}
+.facts-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 8px;cursor:pointer}
+.hint{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:none;opacity:.6;white-space:nowrap;transition:opacity .4s}
+.facts.open .hint{opacity:0}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .7s ease,opacity .5s ease,visibility 0s .7s}
+.facts.open .reveal{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .7s ease,opacity .5s ease .1s,visibility 0s}
+.inner{overflow:hidden;min-height:0;padding-top:20px}
+.stat{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1;margin:0 0 4px}
+.stat small{font-size:.4em;letter-spacing:.04em;margin-left:6px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.fact p{margin:0;font-size:16px;line-height:1.8}
+.ask{margin-top:56px;font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.5vw,72px);line-height:1.05}
+.ask span{display:block;margin-top:8px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:40px;padding-top:56px}.left{position:static}h2.lead{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.fact{transition:none;opacity:1;transform:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <p class="eyebrow">02 / The Mascot</p>
+    <h1>Why is my mascot a bird?</h1>
+  </div>
+  <div class="right">
+    <div class="intro"><div class="in2"><h2 class="lead">I love birds. My name is also the name of a bird, so why wouldn’t my mascot be one?</h2>
+    <p>I’ve used this mascot since 2019, when I was in eighth grade. In a way, I see myself as a passerine: a small bird. I feel small and ordinary in a very big world<mark>, and I’m happy to admit both.</mark></p></div></div>
+
+    <section class="facts" id="facts" tabindex="0">
+      <p class="facts-title"><span>Facts about the Passerines <em>(maybe birds, maybe myself)</em></span><span class="hint">hover to reveal ↓</span></p>
+      <div class="reveal"><div class="inner">
+
+      <article class="fact">
+        <p>Passerines, like the tiny 25 g northern wheatear, fly roughly 14,500 km each way from Alaska to winter in Africa, taking over 91 days to make the trip.</p>
+      </article>
+
+      <article class="fact">
+        <p>Passerines, like the European starling, went from just 60 birds let loose in Central Park by a Shakespeare fan to over 200 million in a century, thriving off human leftovers and nesting right inside buildings.</p>
+      </article>
+
+      <article class="fact">
+        <p>Passerines, like the house sparrow found nearly everywhere on Earth, hold the record for living alongside humans more widely than any other bird.</p>
+      </article>
+
+      <div class="ask" id="ask">
+        <span>Does small mean limited?</span>
+        <span>Or does it mean fragile?</span>
+      </div>
+      </div></div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var facts=document.querySelectorAll('.fact'),ask=document.getElementById('ask');
+  if(!('IntersectionObserver' in window)){facts.forEach(function(f){f.classList.add('in')});ask.classList.add('on');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+  facts.forEach(function(f){io.observe(f)});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ask.classList.add('on');io2.disconnect()}})},{threshold:.6});
+  io2.observe(ask);
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('facts'),t=f.querySelector('.facts-title');
+  var R=document.querySelector('.right'),timer;
+  function open(){clearTimeout(timer);f.classList.add('open');R.classList.add('focus')}
+  function close(now){clearTimeout(timer);function go(){f.classList.remove('open');R.classList.remove('focus')}now===true?go():timer=setTimeout(go,300)}
+  f.addEventListener('mouseenter',open);
+  f.addEventListener('mouseleave',close);
+  f.addEventListener('focusin',open);
+  f.addEventListener('focusout',function(e){if(!f.contains(e.relatedTarget))close()});
+  t.addEventListener('click',function(){f.classList.contains('open')?close(true):open()});
+})();
+</script>
+</body>
+</html>

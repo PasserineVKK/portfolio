@@ -1,0 +1,48 @@
+RECAP BUỔI 1
+
+1. Giới thiệu về harness engineering. ==============================================================================================================================
+- Model AI giống như là một con ngựa, harness là dây, là cương để điều khiển con ngựa đó. Ví dụ với openai thì luna, sol, astra là model. Còn các system prompt, các tool để đọc sửa file, vòng lặp, sandbox, MCP là harness. 
+- Khi cài desktop app hoặc dùng web app để chat với AI, cài codex CLI, antigravtiy CLI, claude code thì thứ bạn nhận về là agent = model + harness. Các ông lớn đã gắn sẵn harness của họ vào model mình chỉ việc dùng.
+- Có thể đổi cái ruột (model) của một agent. Các provider có cho mình gọi model trần, tức là model không kèm harness, thông qua API. Ví dụ như codex cli sử dụng model là gpt astra, codex harness, ta có thể vào "Change provider", chọn giao thức của Google, sau đó gắn cái API lấy được từ Google AI Studio vào. Lúc đó, ta đã thành công bình cũ (harness vẫn là codex do open AI cung cấp) rượu mới (model đã thành gemini). 
+- Harness thường được tối ưu cho model của chính công ty đó. Ví dụ harness của claude tối ưu cho model claude như sonnet, opus, fable, mythos. Harness của google tối ưu cho model gemini như neon, hydrogen, carbon. Harness của OpenAi tối ưu cho sol, luna. Tuy có thể đổi ruột nhưng khi đổi thì sẽ không phát huy tốt nhất được.
+- Với cùng một harness, đưa model khác nhau vào có thể cho ra kết quả khác nhau. Không chỉ là vấn đề chất lượng model, mà còn là mỗi model thực ra cũng đã có sẵn một cách thức thực thi riêng, quy chuẩn riêng, phụ thuộc vào quá trình post train của nó. Harness có thể giúp giảm sự khác biệt, giảm sự sai sót, tăng tính nhất quán, khiến chúng ta yên tâm hơn về output, nhưng không thể nói rằng chỉ cần harness chất lượng là mọi model kết quả như nhau.
+- Không nên hiểu nhầm rằng harness chỉ là system prompt. Các tool như shell, bash cho model đọc ghi cũng là một phần của harness. Các runtime, workflow cũng là một phần của harness. Các giao thức để giao tiếp với bên ngoài (ví dụ HTTP request, network) cũng là một phần harness. Các MCP ví dụ như figma MCP cũng là một phần harness. Các file lưu trữ memory, session, log, handover cũng là một phần harness. 
+
+
+
+ =======================================================================================================================================================================
+2. Thực hành với DeepSeek harness =====================================================================================================================================
+- Sử dụng DeepSeek harness, thay đổi các provider khác nhau, thay đổi các model khác nhau.
+- Thực hành code một web app với DeepSeek harness
+- Thực hành cài harness plugin từ github và đổi từ DeepSeek harness sang harness mình vừa cài.
+
+
+
+
+=======================================================================================================================================================================
+3. Context ============================================================================================================================================================
+- Context là toàn bộ văn bản model "nhìn thấy", toàn bộ văn bản gửi cho agent coi ở một lần gọi: system prompt, định nghĩa tool, toàn bộ lịch sử hội thoại, file đã đọc, kết quả tool, và cả phần model sắp viết ra. Model không có trí nhớ giữa các lần gọi, nên mỗi vòng agent harness gửi lại toàn bộ context từ đầu.
+- Người ta cho mình context ngày càng dài (ví dụ như GG quảng cáo hỗ trợ context lên đến 1tr token), nhưnng không phải lúc nào cũng nên dùng tối đa, nên giới hạn lại 200K đến 500K là đủ
+- Vì dài quá, gửi một đống qua thì input bị loãng, model xử lí chưa chắc đã hiệu quả. Càng nhiều nội dung thì càng dễ bỏ sót chi tiết ở giữa, lẫn lộn thông tin, hoặc bám theo chỉ dẫn cũ đã lỗi thời. Hiện tượng này có tên là *************context rot*************
+- Như đã nói, context là mọi thứ được gửi đi, nên context dài quá thì tốn. Context window 800K, gửi một câu hỏi có thể tốn hơn 4 lần so với context window 200K
+
+
+
+
+=======================================================================================================================================================================
+4. Kiến thúc thêm ===================================================================================================================================================
+- /compact (nén) là việc harness tóm tắt phần hội thoại cũ thành một bản ngắn, rồi thay thế lịch sử dài bằng bản tóm tắt đó để giải phóng chỗ trong context window. Harness có thể tự quyết định khi nào nó cần compact (ví dụ, thấy context window đã đầy 90%) hoặc con người chọn gọi compact (ví dụ codex cli có /compact). Lịch sử cũ bị bỏ đi, phiên tiếp tục với bản tóm tắt làm nền. Tóm tắt có thể gây ra mất mát: do có thể agent chỉ đọc kết luận sau cùng mà không đọc lịch sử người dùng và nó đã trao đổi thế nào để ra kết luận đó, nó có thể đề xuất lại một phương án đã bị loại từ đầu)
+- /clear hoặc /new: bắt đầu hội thoại mới, xóa context hiện tại.
+- /resume: mở lại một phiên trước.
+- /context hoặc /status: xem context đang dùng bao nhiêu, model nào, cấu hình
+
+
+
+
+=======================================================================================================================================================================
+============================================================= QUESTION SLOT SAU SẼ HỎI=================================================================================
+- Vì sao phải viết lại bộ harness của mình khi các bộ harness của các ông lớn hiện tại đã giải quyết quá tốt vấn đề? Harness của các hãng lớn đã được thử trên hàng triệu phiên, và phần khó (quản lý context, nén, sandbox, phân quyền, xử lý lỗi tool) rất tốn công để làm lại?
+- Dường như phần team demo đang giới thiệu là harness không thực sự là một harness? Nếu nhớ không nhầm thì team demo đã nói: Giờ mình sẽ chuyển sang dùng harness của mình thay cho harness DeepSeek??????? (1)
+- Team nói rằng "Harness thực ra chỉ là một plugin để điều khiển agent"???????? (2)
+- Dường như team đang giới thiệu một tùy biến harness, tức là mình thêm thắt, chỉnh sửa lại dựa trên harness đã có. Repo của team là một tùy biến harness, một cái gì đó chạy trên nền cái harness do DeepSeek cung cấp chứ thật ra không thể thay thế DeepSeek. Gọi đúng hơn team đang giới thiệu một plugin chạy trên harness của DeepSeek, chỉnh sửa vài thứ để đúng ý mình hơn. 
+- Dường như chúng ta từ trước tới giờ vẫn chỉ học cách tùy biến harness chứ chưa từng thực sự tạo ra harness (và cũng không nhất thiết tạo ra vì những cái có sẵn đã rất tốt rồi)

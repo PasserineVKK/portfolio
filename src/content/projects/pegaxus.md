@@ -10,7 +10,7 @@ problem: Model how a platform could coordinate racehorse transport across Europe
 produced: Six business flows, SRS, requirements, business rules, RACI and CRUD matrices, diagrams, prototypes and UI.
 result: Produced an SRS and a Markdown repository documenting the proposed workflows.
 cardImage:
-  src: ../../assets/pegaxus-screen.png
+  src: ../../assets/projects/pegaxus/pegaxus-screen.png
   alt: PEGAXUS transport platform home screen with a horse and navigation for journeys, compliance and platform tools.
 useCase:
   id: UC-18

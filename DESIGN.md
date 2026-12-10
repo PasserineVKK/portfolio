@@ -1,4 +1,4 @@
-﻿# DESIGN.md
+# DESIGN.md
 
 Base design system for this portfolio (Tailwind). The user customizes it often. Treat it as a starting point, not a spec.
 
@@ -129,6 +129,20 @@ The Intern uses the **blue** palette from the table above. Its role aliases in `
 ## EduConnect live demo
 
 `public/demos/educonnect.html` is the supplied standalone EduConnect screen, displayed only inside sandboxed iframes in THE WORK and Selected cases. It does not inherit The Intern theme. The demo loads **Inter** and **Material Symbols Outlined** from Google Fonts and Tailwind from its CDN. Its original palette is confined to the iframe: `#001551`, `#00195e`, `#002b8f`, `#141d23`, `#191c1d`, `#1e3ea0`, `#293138`, `#3b57b9`, `#3c0800`, `#444652`, `#454748`, `#460b00`, `#5c5f60`, `#626566`, `#6b1701`, `#757684`, `#7f99ff`, `#82270f`, `#93000a`, `#b7c4ff`, `#ba1a1a`, `#c5c5d4`, `#c5c7c8`, `#d2dbe4`, `#dbe4ed`, `#dce1ff`, `#e0e9f2`, `#e1e3e4`, `#e6eff8`, `#e9f2fb`, `#ecf5fe`, `#f57d5d`, `#f6faff`, `#ffb4a1`, `#ffdad6`, `#ffdbd2`, `#ffffff`.
+
+## The Learner gallery & cartoon whiteboard
+
+The Learner (`/learner/` and `/learner/harness-engineering/`) extends the global palette with theme-aware role tokens declared in `src/styles/global.css`:
+
+| Token | blue | yellow | Role |
+|---|---|---|---|
+| `--board-canvas` | `#FFFFFF` | `#FFFFFF` | Illustrated whiteboard writing surface |
+| `--board-outline` | `#171E5C` | `#261F16` | Cartoon marker ink border, cord, and doodle stroke |
+| `--note-pink-bg` / `--note-pink-ink` | `#FF99D6` / `#1B1038` | `#F9B4CB` / `#241418` | Session 1 sticky note fill & high-contrast ink |
+| `--note-blue-bg` / `--note-blue-ink` | `#7CB8FF` / `#0A1A3D` | `#8EC5FC` / `#121C2E` | Session 2 sticky note fill & high-contrast ink |
+| `--note-warm-bg` / `--note-warm-ink` | `#FFE57F` / `#261D06` | `#FEE32B` / `#201D18` | Session 3 sticky note fill & high-contrast ink |
+
+Derived tokens (`--glass-bg`, `--glass-bg-hover`, `--glass-border`, `--glass-shine`, `--board-wall`, `--board-tape`, `--photo-frame`) use `color-mix()` against the active theme tokens so glass cards and whiteboard accents follow theme switches automatically.
 
 ## Adapting to a new design or palette
 

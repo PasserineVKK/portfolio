@@ -27,9 +27,9 @@
   - Modeled state machines, use case diagrams, context diagrams, and sequence diagrams for core flows and entities
   - Created and refined wireframes and prototypes; implemented the user interface
   - Collaborated with teammates on ERD design and API contracts
-- **Skills:** Stakeholder interviewing, requirements elicitation, workflow observation, wireframing & prototyping, requirements documentation, use case modeling, functional/non-functional specification
+- **Skills:** Requirement analysis, workflow research, wireframing & prototyping, requirements documentation, use case modeling, functional/non-functional specification
 - **Tools:** Draw.io, Mermaid, Google Stitch, Git, GitHub, Figma, TaskCoper, Antigravity & Google Workspace MCP
-- **Result:** A well-structured Markdown documentation repository for the entire system, a complete Software Requirements Specification, and a successfully delivered project
+- **Result:** An SRS and Markdown repository documenting the proposed workflows for a course project
 - **Learning:** Deeper understanding of SDLC models, familiarity with AI-enabled spec-driven development, better cross-functional collaboration, and bridging business analysis with code implementation
 
 ### EduConnect LMS: Attendance & Leave Management Feature
@@ -46,7 +46,7 @@
   - Designed a workflow capturing external absences while preserving an audit trail
 - **Skills:** Contextual observation, informal elicitation, requirements validation, gap analysis, process modeling (UML activity diagram), wireframing & prototyping
 - **Tools:** Draw.io, Mermaid, Google Stitch, Google Workspace
-- **Result:** A validated hybrid attendance workflow that minimizes incorrectly recorded unexcused absences and maintains compliance tracking while accommodating external communication channels
+- **Result:** A proposed teacher-controlled correction workflow, supported by activity diagrams and an annotated wireframe; its impact has not been measured
 - **Learning:** Using comparative analysis to evaluate trade-offs, and extracting business requirements through contextual observation and informal communication
 
 ## 4. Research
@@ -90,7 +90,7 @@
 
 ## 8. Portfolio copy
 
-- **Contact heading:** Have a workflow worth untangling?
+- **Contact heading:** Get in touch.
 - **Contact message:** I’d be glad to talk about Business Analysis internships, projects and requirements research.
 
 ### Elicitation

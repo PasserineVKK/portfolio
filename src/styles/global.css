@@ -70,6 +70,14 @@
   --dark: #0a1f44;
   --on-dark: #f7fafd;
   --body-text: #222;
+  --board-canvas: #ffffff;
+  --board-outline: #171e5c;
+  --note-pink-bg: #ff99d6;
+  --note-pink-ink: #1b1038;
+  --note-blue-bg: #7cb8ff;
+  --note-blue-ink: #0a1a3d;
+  --note-warm-bg: #ffe57f;
+  --note-warm-ink: #261d06;
 }
 
 [data-theme='yellow'] {
@@ -93,12 +101,27 @@
   --dark: #201d18;
   --on-dark: #fdfdf9;
   --body-text: #222;
+  --board-canvas: #ffffff;
+  --board-outline: #261f16;
+  --note-pink-bg: #f9b4cb;
+  --note-pink-ink: #241418;
+  --note-blue-bg: #8ec5fc;
+  --note-blue-ink: #121c2e;
+  --note-warm-bg: #fee32b;
+  --note-warm-ink: #201d18;
 }
 
 :root {
   --ink-muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 18%, var(--bg));
   --placeholder: #ffffff;
+  --glass-bg: color-mix(in srgb, var(--bg) 64%, transparent);
+  --glass-bg-hover: color-mix(in srgb, var(--bg) 82%, transparent);
+  --glass-border: color-mix(in srgb, var(--ink) 16%, transparent);
+  --glass-shine: color-mix(in srgb, var(--placeholder) 78%, transparent);
+  --board-wall: color-mix(in srgb, var(--surface) 62%, var(--bg));
+  --board-tape: color-mix(in srgb, var(--accent) 44%, var(--placeholder));
+  --photo-frame: var(--placeholder);
 }
 
 @theme inline {

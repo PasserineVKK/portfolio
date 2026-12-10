@@ -1,9 +1,127 @@
 ---
-import PersonaPlaceholder from '../../components/PersonaPlaceholder.astro';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import logo from '../../assets/shared/logo.png';
+import { learnerGalleryCards } from '../../data/learner';
+import '../../styles/learner-gallery.css';
 ---
 
-<PersonaPlaceholder
-  title="The Learner"
-  number="02"
-  description="The Learner side of Passerine."
-/>
+<Layout
+  title="The Learner | Passerine"
+  description="Courses, workshops, raw study notes, and certifications collected along the way."
+>
+  <header class="site-header">
+    <div class="site-wrap header-inner persona-header">
+      <a class="brand" href="/" aria-label="Passerine — choose a profile">
+        <Image src={logo} alt="" width={34} height={34} />Passerine<span aria-hidden="true">.</span>
+      </a>
+      <a class="header-contact" href="/intern/">The Intern ↗</a>
+    </div>
+  </header>
+
+  <main id="main" class="learner-gallery-page" aria-labelledby="learner-title">
+    <div class="learner-ambient-grid" aria-hidden="true"></div>
+
+    <div class="site-wrap learner-gallery-inner">
+      <div class="learner-hero-head" data-enter>
+        <h1 id="learner-title">The Learner<span>.</span></h1>
+        <p class="learner-hero-lead">
+          Learn something, explore something...
+        </p>
+      </div>
+
+      <section aria-label="Learning gallery">
+        <div
+          class:list={[
+            'learner-glass-grid',
+            learnerGalleryCards.length === 1 && 'learner-glass-grid--single',
+            learnerGalleryCards.length === 2 && 'learner-glass-grid--pair',
+          ]}
+        >
+          {
+            learnerGalleryCards.map((card) =>
+              card.status === 'completed' && card.href ? (
+                <a class="glass-card glass-card--active" href={card.href} data-enter>
+                  <div class="glass-card-top">
+                    <span class="glass-card-index">{card.number}</span>
+                    <span class="glass-pill">Certified · {card.issuer}</span>
+                  </div>
+
+                  {card.image && (
+                    <div class="glass-card-media">
+                      <Image
+                        src={card.image.src}
+                        alt={card.image.alt}
+                        widths={[480, 720, 960]}
+                        sizes="(max-width: 680px) 92vw, (max-width: 980px) 46vw, 30vw"
+                        loading="eager"
+                      />
+                      {card.credentialId && <span class="glass-card-stamp">{card.credentialId}</span>}
+                    </div>
+                  )}
+
+                  <div class="glass-card-body">
+                    <p class="glass-card-meta">
+                      {card.issuer} · {card.date}
+                    </p>
+                    <h2>{card.title}</h2>
+                    <p class="glass-card-copy">{card.casualSummary}</p>
+                    {
+                      card.tags.length > 0 && (
+                        <ul class="glass-tags" aria-label="Highlights">
+                          {card.tags.map((tag) => (
+                            <li>{tag}</li>
+                          ))}
+                        </ul>
+                      )
+                    }
+                    <div class="glass-card-foot">
+                      <span>Open whiteboard &amp; notes</span>
+                      <span class="glass-arrow" aria-hidden="true">→</span>
+                    </div>
+                  </div>
+                </a>
+              ) : (
+                <article class="glass-card glass-card--upcoming" aria-disabled="true" data-enter>
+                  <div class="glass-card-top">
+                    <span class="glass-card-index">{card.number}</span>
+                    <span class="glass-pill glass-pill--muted">{card.issuer}</span>
+                  </div>
+
+                  <div class="glass-card-placeholder" aria-hidden="true">
+                    <span>{card.number}</span>
+                    <small>{card.date}</small>
+                  </div>
+
+                  <div class="glass-card-body">
+                    <p class="glass-card-meta">
+                      {card.issuer} · {card.date}
+                    </p>
+                    <h2>{card.title}</h2>
+                    <p class="glass-card-copy">{card.casualSummary}</p>
+                    {
+                      card.tags.length > 0 && (
+                        <ul class="glass-tags" aria-label="Status">
+                          {card.tags.map((tag) => (
+                            <li>{tag}</li>
+                          ))}
+                        </ul>
+                      )
+                    }
+                    <div class="glass-card-foot glass-card-foot--muted">
+                      <span>Coming soon</span>
+                      <span aria-hidden="true">···</span>
+                    </div>
+                  </div>
+                </article>
+              ),
+            )
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

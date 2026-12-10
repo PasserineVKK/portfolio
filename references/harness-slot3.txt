@@ -1,0 +1,54 @@
+================================================================================
+                                 RECAP BUỔI 3
+================================================================================
+
+--------------------------------------------------------------------------------
+1. CÔNG CỤ ĐƯỢC CÁC BẠN HỌC VÀ MENTOR GIỚI THIỆU
+--------------------------------------------------------------------------------
+  ### a. Open sdlc skill (lớp Modern AI)
+
+    - Giải quyết vấn đề thiếu quy trình của AI. Khi được yêu cầu làm một tính năng X thường AI sẽ bắt đầu luôn ngay từ phần code hoặc tốt hơn chút là xác nhận lại yêu cầu rồi lập plan, nhưng như thế thì vẫn chưa đủ. AI cũng chỉ thực hiện xác nhận một requirement đơn lẻ cần code thay vì xác nhận lại, chưa có quy trình bài bản trong việc kiểm thử.
+
+    - Do đó ta cần kiểm tra chất lượng qua nhiều lớp. Nếu đối xử với agent cũng như một nhân viên, thì nhân viên đó phải cộng tác với các nhân viên khác, biết mình là ai, mình ở đâu, mình làm gì. Agent có thể là BA, dev, QA, PM. Chúng phải phối hợp với nhau chứ không phải chỉ làm mỗi một việc là coding. Việc chúng phối hợp với nhau sẽ hình thành nhiều tầng kiểm thử hơn, đảm bảo chất lượng đầu ra hơn
+
+    - Nhược điểm: Tốn chi phí hơn? Và cũng như một đội ngũ thực tế, việc sai sót ở chặng đầu, sai sót ở khâu quản lí hoặc sai sót ở việc bàn giao giữa các nhân sự với nhau có thể đẩy sai lầm đi rất xa.
+
+    - Chúng ta không nên tin claim của agent. Agent nói xong thì không có nghĩa là xong, nói hoàn thành chưa có nghĩa là hoàn thành. Cần phải thêm bằng chứng, thêm ảnh chụp màn hình, thêm unit test, e2e test thì mình mới chắc chắn được
+
+    - Làm việc với Git/GitHub: Tài liệu được lưu như là code. PRD, tài liệu thiết kế, QA e2e test. Dù lịch sử có thay đổi vẫn có thể quay lại và dù có xóa hết skill thì các file này vẫn còn xem như một loại tài sản của repo
+
+    - Giao việc và theo dõi cũng được thực hiện với agent, thông qua GitHub.PM sẽ tạo issue và giao việc trên GitHub, Dev nhận việc bằng cách comment lên issue là mình bắt đầu xử lí. Mỗi khi QA tìm ra bug thì cũng tạo một issue. Bằng cách này, các agent nhận role trong dự án sẽ hoạt động giống con người trong một dự án bình thường
+
+
+  ### b. Orca ADE - Agentic Development Environment (mentor chia sẻ)
+
+    - Là môi trường phát riển phần mềm được thiết kế dành riêng cho việc cộng tác với AI Agent
+
+    - Châm ngôn của Orca là chuyển từ code centric sang Agent and Intent centric, tức là khác với IDE hay Code Editor xem việc code là trung tâm, là đơn vị công việc chính mà lập trình viên cần quản lí, Orca xem việc điều phối, kiểm chứng agent là trọng tâm.
+
+    - Orca được thiết kế ra để hỗ trợ làm việc với agent, hỗ trợ cơ chế orchestration, subagent, multi-role. Mỗi thành phần gồm terminial, browser, diff, log, spec đều nằm trong một context chung tránh đứt gãy khi chuyển đổi. Trong Orca một model vừa vào project hoàn toàn có thể tiếp nhận công việc của model trước đó mà không gặp trở ngại gì vì context quanh nó được thiết kế để hỗ trợ việc này.
+
+    - ******Orca Pair****** có thể giúp tương tác với orchestrator từ điện thoại, không cần cắp nách laptop đi muôn nơi.
+
+    - Agent quản lí conflict, quản lí worktree, quản lí review, diff, nhiều agent có thể làm việc cùng nhau mà không dẫm chân nhau
+
+    - Cảm nhận cá nhân: Khá giống Antigravity, nhưng abstract hết code (không thấy code nữa thấy toàn terminal, diff với khung chat) nếu không chủ động bật view code. Không thể tự debug, không thể xem được cấu trúc code. ADE mới nên ít pluggins, phím tắt. Trải nghiệm ok nhất ở phần Orca Pair, còn lại thì vẫn ưu tiên Antigravity hơn. Các prolang, lib, framework mạnh và fame to hiện tại như React, .NET, Py,... thì hỗ trợ tốt, chứ nếu đào các prolang cổ ra thì Orca chưa hỗ trợ hết được.
+
+
+----------------------------------------------------------------------------------------------
+2. AGENT ESCALATION: TÔI KHÔNG LÀM ĐƯỢC (KHÁI NIỆM TÌM RA TRONG MỘT REPO HARNESS TRÊN GITHUB)
+----------------------------------------------------------------------------------------------
+  - Không phải nhiệm vụ nào agent cũng làm được, hoặc không phải nhiệm vụ nào agent cũng nên làm, cũng đáng để làm.
+
+  - Có những công việc con người chỉ cần một cú click, nhưng agent phải viết hàng trăm dòng code, cài công cụ, vượt qua nhiều lớp giới hạn mới thành công, thì lúc đó agent nên yêu cầu con người làm, không nên tự làm. Hoặc có thể agent đánh giá rằng mình không thể chịu trách nhiệm cho việc này, thế nên yêu cầu con người làm hoặc quyết định. Đây gọi là agent escalation, adjustable autonomy, human task allocation. Tức là không chỉ con người giao việc cho agent, agent cũng có thể phân công, yêu cầu, xin, nhờ con người làm hộ. Cũng có thể coi là một phần của Human In The Loop.
+
+  - Ví dụ
+      1. Agent dừng lại hỏi khi yêu cầu mơ hồ: Requirement elicit, như BA
+      2. Agent hỏi xác nhận trước khi chạy lệnh nó nghi ngờ
+      3. Agent yêu cầu con người làm tay một việc gì đó (ví dụ như thao tác ngoài sandbox vì nó tin rằng nó làm thì quá hao)
+      4. Agent yêu cầu con người tự kiểm tra lại UI, thực hiện user acceptance test sau khi nó đã code, unit test, integration test.
+      5. Agent thử lại 3 lần không được nên yêu cầu con người can thiệp.
+
+  - Việc escalation có thể có lợi cũng có thể có hại. Agent ngày xưa luôn cố gắng thỏa mãn mọi điều kiện, làm mọi thứ, kể cả không làm được thì cũng cố sửa test, báo sai để qua mặt. Càng ngày các phòng lab train model càng cổ vũ agent thừa nhận nó không làm được nếu nó không làm được thật, trừng phạt hành vi overclaim, các harness cũng ngày càng chặt chẽ để tránh việc nó đi đường vòng nên escalation có thể xảy ra.
+
+  - Tuy nhiên cần chú ý: Agent cũng giống như nhân viên, nó cũng có thể lười hoặc hiểu nhầm là cái gì cũng cần xin, cũng có thể tự cho mình là đúng rồi tự quyết. Nếu nhận ra agent đang xin quyền hoặc vượt quyền quá mức thì cần check lại sandbox, boundary, guardrail, system prompt.

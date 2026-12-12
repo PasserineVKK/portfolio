@@ -17,6 +17,8 @@
 .case-hero h1 { max-width: 9ch; margin: 0; font-size: clamp(5rem, 9vw, 10.5rem); line-height: .88; letter-spacing: -.055em; }
 .case-hero-long-title h1 { max-width: none; font-size: clamp(3.6rem, 5vw, 6.5rem); letter-spacing: -.065em; }
 .case-dek { max-width: 32rem; margin: 2rem 0 0; font-size: clamp(1.1rem, 1.65vw, 1.5rem); line-height: 1.45; }
+.case-hero-link { display: inline-flex; margin-top: 1.5rem; border-bottom: 1px solid currentColor; padding-bottom: .2rem; color: var(--accent); font-size: .95rem; font-weight: 700; transition: color 180ms ease; }
+.case-hero-link:hover { color: var(--on-dark); }
 .case-hero-summary { align-self: center; width: 100%; border-top: 1px solid color-mix(in srgb, var(--on-dark) 45%, transparent); }
 .case-hero-summary-label { margin: 1rem 0 2.5rem; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .case-hero-summary dl { margin: 0; }
@@ -145,6 +147,24 @@ html:has(.case-output-dialog[open]) { overflow: hidden; scrollbar-gutter: stable
 .case-artifact-image::-webkit-scrollbar { display: none; }
 .case-artifact-image img { display: block; width: 100%; height: auto; }
 
+.case-diagrams-subtitle { max-width: 44rem; margin: 1.25rem 0 0; color: var(--body-text); font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.65; }
+.case-diagrams-note { max-width: 44rem; margin: 1rem 0 0; border-left: 2px solid var(--ink); padding-left: 1rem; color: var(--ink-muted); font-size: .92rem; line-height: 1.6; }
+.case-diagrams-list { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.case-diagram-flow { border-top: 1px solid var(--ink); padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+.case-diagram-flow:last-child { border-bottom: 1px solid var(--ink); }
+.case-diagram-flow-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; margin-bottom: 1.5rem; }
+.case-diagram-flow-head > span { color: var(--link-text); font-size: .875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.case-diagram-flow-head h3 { margin: 0; font-family: Oswald, Impact, sans-serif; font-size: clamp(1.8rem, 2.8vw, 3rem); font-weight: 600; line-height: 1.05; text-transform: uppercase; }
+.case-diagram-frame { width: 100%; margin: 0; border: 1px solid var(--line); padding: clamp(.75rem, 1.5vw, 1.5rem); overflow-x: auto; background: var(--placeholder); }
+.case-diagram-stage { position: relative; width: 100%; }
+.case-diagram-skeleton { display: none; }
+.has-js [data-diagram-skeleton]:not(.is-loaded) .case-diagram-skeleton { position: absolute; inset: 0; display: block; overflow: hidden; background: color-mix(in srgb, var(--line) 45%, var(--placeholder)); }
+.has-js [data-diagram-skeleton]:not(.is-loaded) .case-diagram-skeleton::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--placeholder) 75%, transparent) 50%, transparent 100%); transform: translateX(-100%); animation: diagram-shimmer 1.4s ease-in-out infinite; content: ''; }
+.has-js [data-diagram-skeleton] img { transition: opacity 220ms ease; }
+.has-js [data-diagram-skeleton]:not(.is-loaded) img { opacity: 0; }
+.case-diagram-frame img { display: block; width: 100%; max-width: none; height: auto; object-fit: contain; }
+@keyframes diagram-shimmer { to { transform: translateX(100%); } }
+
 .case-end { padding-block: clamp(4rem, 7vw, 7rem); }
 .case-resources { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(3rem, 8vw, 9rem); border-top: 1px solid var(--ink); padding-top: 1.5rem; }
 .case-resources .case-section-index { margin: 0; }
@@ -209,6 +229,7 @@ html:has(.case-output-dialog[open]) { overflow: hidden; scrollbar-gutter: stable
   .case-dialog-screen::-webkit-scrollbar { display: none; }
   .case-dialog-screen-part { min-width: 620px; }
   .case-artifact-image img { min-width: 900px; }
+  .case-diagram-stage { min-width: 780px; }
   .case-resources { gap: 1rem; }
   .case-next strong { font-size: clamp(4rem, 14vw, 6rem); }
 }
@@ -216,4 +237,6 @@ html:has(.case-output-dialog[open]) { overflow: hidden; scrollbar-gutter: stable
   .case-hero-copy[data-enter], .case-hero-visual { animation: none; }
   .case-detail a { transition: none; }
   .case-output-card { transition: none; }
+  .has-js [data-diagram-skeleton]:not(.is-loaded) .case-diagram-skeleton::after { animation: none; }
+  .has-js [data-diagram-skeleton] img { transition: none; }
 }

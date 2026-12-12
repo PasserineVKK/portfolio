@@ -28,6 +28,7 @@ const nextId = internProjectIds[(internProjectIds.indexOf(entry.id) + 1) % inter
 const nextProject = (await getCollection('projects')).find((project) => project.id === nextId);
 const isEduconnect = entry.id === 'educonnect';
 const useCase = entry.data.useCase;
+const useCaseDiagrams = entry.data.useCaseDiagrams;
 const bookingUseCase = entry.id === 'pegaxus' ? await getEntry('useCases', 'uc07') : undefined;
 const bookingRendered = bookingUseCase ? await render(bookingUseCase) : undefined;
 const BookingContent = bookingRendered?.Content;
@@ -59,6 +60,7 @@ const visualAssets = {
             <p class="case-kicker">{entry.data.role} <span aria-hidden="true">/</span> {entry.data.year}</p>
             <h1 id="case-title">{entry.data.title}</h1>
             <p class="case-dek">{entry.data.subtitle}</p>
+            {entry.data.heroLink && <a class="case-hero-link" href={entry.data.heroLink.url} target="_blank" rel="noreferrer">{entry.data.heroLink.label}</a>}
           </div>
           {isEduconnect && entry.data.heroSummary && <div class="case-hero-summary">
             <p class="case-hero-summary-label">Project summary</p>
@@ -146,7 +148,7 @@ const visualAssets = {
       </div>
     </section>}
 
-    {!isEduconnect && (useCase || entry.data.images?.length) && <section class="case-outputs" aria-labelledby="case-outputs-title">
+    {!isEduconnect && (useCase || useCaseDiagrams || entry.data.images?.length) && <section class="case-outputs" aria-labelledby="case-outputs-title">
       <div class="case-wrap">
         <div class="case-outputs-head"><p class="case-section-index">03 / Selected artifacts</p><h2 id="case-outputs-title">My Outputs.</h2></div>
         <div class="case-output-grid">
@@ -165,6 +167,10 @@ const visualAssets = {
             <span class:list={['case-output-preview', item.kind === 'diagram' && 'case-output-preview--diagram']}><Image src={item.src} alt="" loading="lazy" widths={[360, 720]} sizes="(max-width: 700px) 100vw, 33vw" /></span>
             <span class="case-output-card-copy"><span class="case-output-kind">Project artifact / {String(index + (useCase ? 2 : 1)).padStart(2, '0')}</span><strong>{item.caption}</strong><span class="case-output-action">View artifact</span></span>
           </button>)}
+          {useCaseDiagrams && <button class="case-output-card" type="button" data-output-open="case-uc-diagrams-dialog" aria-haspopup="dialog">
+            <span class="case-output-preview case-output-preview--diagram"><Image src={useCaseDiagrams.flows[0].src} alt="" format="png" loading="lazy" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 33vw" /></span>
+            <span class="case-output-card-copy"><span class="case-output-kind">System diagrams / {useCaseDiagrams.flows.length} flows</span><strong>{useCaseDiagrams.title}</strong><span class="case-output-action">View artifact</span></span>
+          </button>}
         </div>
       </div>
     </section>}
@@ -227,6 +233,33 @@ const visualAssets = {
     {!isEduconnect && entry.data.images?.map((item, index) => <dialog class="case-output-dialog case-artifact-dialog" id={`case-artifact-${index}-dialog`} aria-labelledby={`case-artifact-${index}-title`}>
       <div class="case-dialog-shell"><header class="case-dialog-bar"><span>PEGAXUS / MY OUTPUTS</span><button type="button" data-output-close aria-label="Close artifact dialog">Close <span aria-hidden="true">×</span></button></header><div class="case-dialog-body"><h2 id={`case-artifact-${index}-title`}>{item.caption}</h2><div class="case-artifact-image"><Image src={item.src} alt={item.alt} loading="lazy" decoding="async" /></div></div></div>
     </dialog>)}
+    {useCaseDiagrams && <dialog class="case-output-dialog case-diagrams-dialog" id="case-uc-diagrams-dialog" aria-labelledby="case-uc-diagrams-title">
+      <div class="case-dialog-shell">
+        <header class="case-dialog-bar"><span>PEGAXUS / MY OUTPUTS</span><button type="button" data-output-close aria-label="Close use case diagrams dialog">Close <span aria-hidden="true">×</span></button></header>
+        <div class="case-dialog-body">
+          <div class="case-dialog-intro">
+            <p class="case-section-index">System diagrams / {useCaseDiagrams.flows.length} flows</p>
+            <h2 id="case-uc-diagrams-title">{useCaseDiagrams.title}</h2>
+            {useCaseDiagrams.subtitle && <p class="case-diagrams-subtitle">{useCaseDiagrams.subtitle}</p>}
+            {useCaseDiagrams.note && <p class="case-diagrams-note">{useCaseDiagrams.note}</p>}
+          </div>
+          <div class="case-diagrams-list">
+            {useCaseDiagrams.flows.map((item, index) => <section class="case-diagram-flow" aria-labelledby={`case-uc-flow-${index}`}>
+              <div class="case-diagram-flow-head">
+                <span>{item.flow}</span>
+                <h3 id={`case-uc-flow-${index}`}>{item.title}</h3>
+              </div>
+              <figure class="case-diagram-frame">
+                <div class="case-diagram-stage" data-diagram-skeleton style={`aspect-ratio: ${item.src.width} / ${item.src.height}`}>
+                  <span class="case-diagram-skeleton" aria-hidden="true"></span>
+                  <Image src={item.src} alt={item.alt} format="png" loading="lazy" decoding="async" />
+                </div>
+              </figure>
+            </section>)}
+          </div>
+        </div>
+      </div>
+    </dialog>}
 
     <section class="case-end" aria-labelledby="case-next-title">
       <div class="case-wrap">

@@ -52,6 +52,7 @@ const projects = defineCollection({
       scopeNote: z.string(),
     }).optional(),
     titleUrl: z.url().optional(),
+    heroLink: z.object({ label: z.string(), url: z.url() }).optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })),
     images: z.array(z.object({
       src: image(),
@@ -59,6 +60,17 @@ const projects = defineCollection({
       caption: z.string(),
       kind: z.enum(['diagram', 'screen']).default('screen'),
     })).optional(),
+    useCaseDiagrams: z.object({
+      title: z.string(),
+      subtitle: z.string().optional(),
+      note: z.string().optional(),
+      flows: z.array(z.object({
+        flow: z.string(),
+        title: z.string(),
+        src: image(),
+        alt: z.string(),
+      })),
+    }).optional(),
   }),
 });
 

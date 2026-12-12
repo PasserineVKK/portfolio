@@ -72,9 +72,45 @@ images:
     alt: PEGAXUS context diagram showing the system's data exchanges with customers, transport staff, management, payment and email services, and external tools.
     caption: Context diagram
     kind: diagram
+useCaseDiagrams:
+  title: Use case diagram
+  subtitle: System use case diagrams organized sequentially across all flows
+  note: "Note: The actor list, definitions, and responsibilities were predefined by the course and could not be changed."
+  flows:
+    - flow: Flow 0
+      title: Account Management
+      src: ../../assets/projects/pegaxus/uc-diagram-flow0.png
+      alt: PEGAXUS Flow 0 Account Management use case diagram showing Guest, Logged User, Logistics Manager, Coordinator, Driver, Escort, Transport Specialist, and Customer interactions.
+    - flow: Flow 1
+      title: Transport Request Management
+      src: ../../assets/projects/pegaxus/uc-diagram-flow1.png
+      alt: PEGAXUS Flow 1 Transport Request Management use case diagram showing Customer and Logistics Manager booking and approval use cases.
+    - flow: Flow 2
+      title: Legal Document Management
+      src: ../../assets/projects/pegaxus/uc-diagram-flow2.png
+      alt: PEGAXUS Flow 2 Legal Document Management use case diagram showing Transport Specialist, Customer, Logistics Manager, Escort, and Driver document compliance workflows.
+    - flow: Flow 3
+      title: Route Planning and Vehicle Coordination
+      src: ../../assets/projects/pegaxus/uc-diagram-flow3.png
+      alt: PEGAXUS Flow 3 Route Planning and Vehicle Coordination use case diagram showing Fleet & Route Coordinator and Logistics Manager vehicle and route management use cases.
+    - flow: Flow 4
+      title: Status Update and Journey Log
+      src: ../../assets/projects/pegaxus/uc-diagram-flow4.png
+      alt: PEGAXUS Flow 4 Status Update and Journey Log use case diagram showing tracking, leg status updates, and horse health logging across Transport Specialist, Vehicle Driver, Escort, Customer, Logistics Manager, and Fleet & Route Coordinator.
+    - flow: Flow 5
+      title: Incident Handling and Emergency Route Adjustment
+      src: ../../assets/projects/pegaxus/uc-diagram-flow5.png
+      alt: PEGAXUS Flow 5 Incident Handling and Emergency Route Adjustment use case diagram showing emergency incident reporting, route decisions, and emergency cost settlement.
+    - flow: Flow 6
+      title: Handover, Claims, Finance, and Admin Reports
+      src: ../../assets/projects/pegaxus/uc-diagram-flow6.png
+      alt: PEGAXUS Flow 6 Handover, Claims, Finance, and Admin Reports use case diagram showing handover, invoicing, claims processing, and operational reporting.
 links:
   - label: Document
     url: https://drive.google.com/file/d/1qkM0BDFrOTfWraSsY3ROiWSIVMizVL7p/view?usp=sharing
+heroLink:
+  label: View SRS
+  url: https://docs.google.com/document/d/1MylPp1utnl6KlkNKfWedWYsME0XMr0kVdpWruGeV394/edit?usp=drivesdk
 ---
 
 **Sep 2026 – Present · Course project · Team of 5**
